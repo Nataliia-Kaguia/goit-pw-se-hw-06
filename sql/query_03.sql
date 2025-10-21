@@ -1,0 +1,9 @@
+SELECT gr.id AS group_id,
+       gr.name AS group_name,
+       ROUND(AVG(g.grade), 2) AS avg_grade
+FROM grades g
+JOIN students s ON g.student_id = s.id
+JOIN groups gr ON s.group_id = gr.id
+WHERE g.subject_id = 3
+GROUP BY gr.id, gr.name
+ORDER BY avg_grade DESC;
